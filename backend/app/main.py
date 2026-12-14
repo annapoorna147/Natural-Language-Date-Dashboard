@@ -1,7 +1,13 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime
+
 from app.api.date import router as date_router
+from app.api.events import router as events_router
+from app.core.database import Base, engine
+from app.models.event import Event
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="Natural Language Date Dashboard",
@@ -21,6 +27,7 @@ app.add_middleware(
 )
 
 app.include_router(date_router)
+app.include_router(events_router)
 
 
 @app.get("/")
