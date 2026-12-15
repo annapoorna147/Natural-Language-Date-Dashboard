@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import Calendar from "./components/Calendar";
 import {
   CalendarDays, LayoutDashboard, Clock, Settings,
   Search, Sparkles, ArrowRight, CheckCircle2,
@@ -265,6 +266,8 @@ function App() {
             <small>Stored in your database</small>
           </div>
         </section>
+
+        <Calendar />
 
         <section className="event-manager" id="events">
           <div className="panel-heading">
