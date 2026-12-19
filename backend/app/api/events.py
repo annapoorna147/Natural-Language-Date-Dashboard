@@ -5,7 +5,8 @@ from datetime import datetime, timezone
 
 from app.core.database import get_db
 from app.models.event import Event
-from app.schemas.event import EventCreate, EventUpdate, EventResponse
+from app.schemas.event import EventCreate, EventUpdate, EventResponse, SmartEventCreate
+from app.services.date_parser import parse_natural_date
 
 router = APIRouter(prefix="/api/v1/events", tags=["Events"])
 
@@ -24,6 +25,36 @@ def create_event(request: EventCreate, db: Session = Depends(get_db)):
     db.refresh(event)
     return event
 
+
+
+
+@router.post("/smart", response_model=EventResponse, status_code=201)
+def create_smart_event(
+    request: SmartEventCreate,
+    db: Session = Depends(get_db)
+):
+    result = parse_natural_date(request.natural_date)
+
+    if result is None:
+        raise HTTPException(
+            status_code=422,
+            detail="Could not understand the date expression. Try 'tomorrow at 10 AM'."
+        )
+
+    parsed_datetime = datetime.fromisoformat(result["parsed_datetime"])
+
+    event = Event(
+        title=request.title,
+        description=request.description,
+        event_datetime=parsed_datetime.isoformat(),
+        created_at=datetime.now(timezone.utc)
+    )
+
+    db.add(event)
+    db.commit()
+    db.refresh(event)
+
+    return event
 
 @router.get("/", response_model=list[EventResponse])
 def get_events(db: Session = Depends(get_db)):

@@ -22,3 +22,9 @@ class EventResponse(BaseModel):
     description: str | None
     event_datetime: datetime
     created_at: datetime
+
+
+class SmartEventCreate(BaseModel):
+    title: str = Field(..., min_length=1, max_length=200)
+    description: str | None = None
+    natural_date: str = Field(..., min_length=1)
