@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import Calendar from "./components/Calendar";
+import UpcomingEvents from "./components/UpcomingEvents";
 import {
   CalendarDays, LayoutDashboard, Clock, Settings,
   Search, Sparkles, ArrowRight, CheckCircle2,
@@ -267,7 +268,8 @@ function App() {
           </div>
         </section>
 
-        <Calendar />
+        <UpcomingEvents events={events} />
+      <Calendar />
 
         <section className="event-manager" id="events">
           <div className="panel-heading">

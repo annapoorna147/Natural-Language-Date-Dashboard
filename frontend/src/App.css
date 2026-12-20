@@ -954,3 +954,251 @@ footer {
   }
 }
 
+
+/* ================================
+   UPCOMING EVENTS DASHBOARD
+================================ */
+
+.upcoming-dashboard {
+  margin: 30px 0;
+  color: #f5f2ff;
+}
+
+.upcoming-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.upcoming-heading h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.upcoming-heading p {
+  color: #aaa2c1;
+  font-size: 13px;
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.insight-card {
+  background: #1c1830;
+  border: 1px solid #302a49;
+  border-radius: 18px;
+  padding: 22px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.insight-card:hover {
+  transform: translateY(-3px);
+  border-color: #8d72e8;
+}
+
+.insight-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.insight-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.insight-icon.purple {
+  color: #b49aff;
+  background: #30254e;
+}
+
+.insight-icon.blue {
+  color: #7fc8ff;
+  background: #1c3049;
+}
+
+.insight-icon.orange {
+  color: #ffb875;
+  background: #422c28;
+}
+
+.insight-card > span {
+  display: block;
+  color: #aaa2c1;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.insight-card h3 {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.insight-card small {
+  color: #817895;
+  font-size: 11px;
+}
+
+.upcoming-list-card {
+  background: #1c1830;
+  border: 1px solid #302a49;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.upcoming-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.upcoming-list-heading h3 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.upcoming-list-heading p {
+  color: #aaa2c1;
+  font-size: 12px;
+}
+
+.view-all-events {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #b49aff;
+  text-decoration: none;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.view-all-events:hover {
+  color: #d0c1ff;
+}
+
+.upcoming-event-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.upcoming-event-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 0;
+  border-top: 1px solid #302a49;
+}
+
+.upcoming-event-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  min-height: 58px;
+  background: #30254e;
+  border-radius: 12px;
+  color: #b49aff;
+}
+
+.upcoming-event-date strong {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.upcoming-event-date span {
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.upcoming-event-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+}
+
+.upcoming-event-details strong {
+  font-size: 14px;
+  color: #f5f2ff;
+}
+
+.upcoming-event-details small {
+  color: #aaa2c1;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upcoming-event-details span {
+  color: #817895;
+  font-size: 11px;
+}
+
+.event-countdown {
+  padding: 7px 11px;
+  background: #29223f;
+  color: #b49aff;
+  border: 1px solid #40345e;
+  border-radius: 20px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.upcoming-dashboard .empty-events {
+  color: #aaa2c1;
+  font-size: 13px;
+  padding: 20px 0;
+}
+
+@media (max-width: 850px) {
+  .insights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .upcoming-list-card {
+    padding: 16px;
+  }
+
+  .upcoming-list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .upcoming-event-item {
+    gap: 10px;
+  }
+
+  .event-countdown {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+
+  .upcoming-event-date {
+    min-width: 45px;
+    min-height: 52px;
+  }
+}
